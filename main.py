@@ -20,7 +20,7 @@ def main() -> None:
     entry.write_text(LINE + "\n", encoding="utf-8")
     try:
         os.chmod(entry, 0o644)
-    except PermissionError:
+    except OSError:
         pass
 
 
