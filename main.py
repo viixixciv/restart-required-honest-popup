@@ -16,10 +16,12 @@ def main() -> None:
     if not out_dir.is_dir():
         out_dir = Path(__file__).resolve().parent / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     entry = out_dir / "entry.txt"
     entry.write_text(LINE + "\n", encoding="utf-8")
-    os.chmod(entry, 0o644)
+    try:
+        os.chmod(entry, 0o644)
+    except PermissionError:
+        pass
 
 
 if __name__ == "__main__":
